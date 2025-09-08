@@ -1,0 +1,21 @@
+diff --git a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/textinput/ReactEditText.java b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/textinput/ReactEditText.java
+index 84d5942..bae5794 100644
+--- a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/textinput/ReactEditText.java
++++ b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/textinput/ReactEditText.java
+@@ -978,7 +978,7 @@ public class ReactEditText extends AppCompatEditText
+    */
+   private void updateCachedSpannable(boolean resetStyles) {
+     // Noops in non-Fabric
+-    if (!mFabricViewStateManager.hasStateWrapper()) {
++    if (mFabricViewStateManager != null && !mFabricViewStateManager.hasStateWrapper()) {
+       return;
+     }
+     // If this view doesn't have an ID yet, we don't have a cache key, so bail here
+diff --git a/node_modules/react-native/scripts/.packager.bat b/node_modules/react-native/scripts/.packager.bat
+new file mode 100644
+index 0000000..e89260e
+--- /dev/null
++++ b/node_modules/react-native/scripts/.packager.bat
+@@ -0,0 +1 @@
++set RCT_METRO_PORT=8081
+\ No newline at end of file
